@@ -5,11 +5,11 @@ class Ratatool < Formula
   sha256 "0394d3eef3d4305e0911a6651a2ef2f558b15cd99987122a9c297562903b55cd"
 
   def install
-      lib.install Dir["lib/*.jar"]
-      bin.install "bin/ratatool"
+    libexec.install "bin", "lib"
+    bin.install_symlink libexec/"bin/ratatool"
   end
 
   test do
-    system "#{bin}/ratatool directSampler"
+    assert_match "Usage: ratatool", shell_output("#{bin}/ratatool 2>&1", 1)
   end
 end
